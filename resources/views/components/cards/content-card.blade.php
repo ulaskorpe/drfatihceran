@@ -1,0 +1,33 @@
+@if ($content->uri)
+<a href="{{$content->uri->final_uri}}" class="w-100 h-100 content-card d-flex flex-column gap-3 text-reset text-decoration-none">
+@else
+<div class="w-100 h-100 content-card d-flex flex-column gap-3">
+@endif
+
+    @if ($content->media_objects['mainImage'])
+    <div class="overflow-hidden hover-image-scale rounded h-250px">
+        <img loading="lazy" src="{{$content->media_objects['mainImage']->getUrl()}}" class="w-100 h-auto object-fit-cover" width="{{$content->media_objects['mainImage']->getCustomProperty('width')}}" height="{{$content->media_objects['mainImage']->getCustomProperty('height')}}" alt="{{$content->name}}">
+    </div>
+    @endif
+    @if ($useDate)
+        <small class="text-muted">
+            <i class="bi bi-calendar me-2"></i>{{$content->start_date->format('d.m.Y')}}
+        </small>
+    @endif
+    <h3 class="p-responsive mb-0 fw-semibold font-body">
+        {{$content->name}}
+    </h3>
+    @if($content->summary)
+    <p class="fs-sm mb-0">{{ Str::limit(strip_tags($content->summary),100,'...') }}</p>
+    @endif
+
+    <div class="d-flex align-items-center gap-2">
+        <span>{{ __('Devamı') }}</span>
+        <i class="bi bi-chevron-double-right"></i>
+    </div>
+
+@if ($content->uri)
+</a>
+@else
+</div>
+@endif

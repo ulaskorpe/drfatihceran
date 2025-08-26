@@ -1,0 +1,227 @@
+﻿:root {
+    --bs-btn-font-weight: 400;
+    --ea-navbar-mobile-height: 60px;
+    --ea-navbar-height: 70px;
+    --bs-body-font-size: clamp(.9rem, 1.5vw, 1rem);
+
+    --bs-body-color: var(--bs-dark);
+    //--bs-heading-color: var(--bs-primary);
+
+    --scrollbar-width: 0px;
+
+}
+
+html,
+body {
+    scroll-padding-top: 100px;
+}
+
+.body-padding {
+    padding-top: var(--ea-navbar-height);
+}
+
+.body-padding-mobile {
+    padding-top: var(--ea-navbar-mobile-height);
+}
+
+a:focus-visible {
+    outline: none;
+}
+
+.content-section {
+    padding: 4rem 0;
+    z-index:1;
+    @media only screen and (min-width: 1200px) {
+        padding: 6rem 0;
+    }
+
+    &.hero-section {
+        display: flex;
+        width:100%;
+        min-height:calc(100vh - 60px);
+        min-height:calc(100dvh - 60px);
+        justify-content: center;
+        padding-top:100px;
+        position:relative;
+        border-bottom:4px solid #fff;
+        z-index:2;
+
+        @media only screen and (min-width: 1200px) {
+            padding-top:150px;
+        }
+
+        &:after {
+            content:"";
+            width:100px;
+            height:100px;
+            border-radius: 50%;
+            backdrop-filter: blur(15px);
+            background: url(../../images/amblem.svg) center no-repeat;
+            position: absolute;
+            bottom:-50px;
+            left:50%;
+            margin-left:-50px;
+        }
+
+    }
+}
+
+[data-bs-toggle="collapse"] {
+    > .bi-dash-square,
+    .close-collap {
+        display: none;
+    }
+    &[aria-expanded="true"] {
+        > .bi-plus-square,
+        .open-collap {
+            display: none;
+        }
+        > .bi-dash-square,
+        .close-collap {
+            display: block;
+        }
+    }
+}
+
+.btn {
+    border-radius: var(--bs-border-radius-pill) !important;
+}
+
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: rgba(var(--bs-primary-rgb),.8);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--bs-primary);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--bs-primary);
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-disabled-color: #000;
+    --bs-btn-disabled-bg: #var(--bs-primary);
+    --bs-btn-disabled-border-color: transparent;
+
+    box-shadow: 1px 1px 33px -8px var(--bs-primary);
+}
+
+.btn-info,
+.btn-success,
+.btn-green {
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+}
+
+.btn-link {
+    --bs-btn-font-weight: 500;
+    text-underline-offset: 0.25rem;
+}
+
+textarea:hover,
+input:hover,
+textarea:active,
+input:active,
+textarea:focus,
+input:focus,
+button:focus,
+button:active,
+button:hover {
+    outline: 0px !important;
+    --webkit-appearance: none;
+}
+
+.form-check-input:checked {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+.icon-check+label {
+    .bi-check-circle {
+        display: none;
+    }
+}
+.icon-check:checked+label {
+    .bi-check-circle {
+        display: block;
+    }
+}
+
+.icon-check:checked+.btn .bi-circle {
+    display: none;
+}
+
+.title-with-seperator {
+    padding-bottom: 20px;
+    position: relative;
+    &:after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background: $primary;
+        transition: width 0.3s ease;
+    }
+    &:hover {
+        &:after {
+            width: 150px;
+        }
+    }
+}
+
+.title-shadow {
+    text-shadow: 0px 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.blog-page {
+    h2 {
+        font-size: $h4-font-size;
+        &:not(:first-of-type) {
+            margin-top: 2rem;
+        }
+    }
+
+    h3 {
+        font-size: $h5-font-size;
+        margin-top: 1rem;
+    }
+
+    h4 {
+        font-size: $h6-font-size;
+        margin-top: 0.5rem;
+    }
+
+    h2,
+    h3,
+    h4 {
+        scroll-margin-top: 110px;
+    }
+}
+
+//elements
+.card-number {
+    font-weight: 600;
+    font-size: 80px;
+    color: transparent;
+    line-height: 1;
+    background: linear-gradient(
+        180deg,
+        rgba(75, 113, 105, 0.5) 0%,
+        rgba(75, 113, 105, 0) 78.5%
+    );
+    background-clip: text;
+}
+
+.newsletter-email,
+.newsletter-email:focus {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--bs-light);
+}
+
+.stretched-link {
+    text-decoration: inherit !important;
+}
+
+.bg-blur {
+    backdrop-filter: blur(15px);
+}
