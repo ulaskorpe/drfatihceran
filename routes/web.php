@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Spatie\Honeypot\ProtectAgainstSpam;
 use App\Http\Controllers\ProfileController;
-
+use App\Http\Controllers\HomeController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -21,6 +21,10 @@ Route::middleware('doNotCacheResponse')->get('/b', [App\Http\Controllers\SearchC
 Route::middleware('doNotCacheResponse')->get('/s', [App\Http\Controllers\SearchController::class, 'content'])->name('search.content');
 Route::middleware('doNotCacheResponse')->get('sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
 Route::middleware('doNotCacheResponse')->get('adclick/{commercial_ad}', [App\Http\Controllers\CommercialAdController::class, 'click'])->name('adclick');
+
+Route::get('/send-email',[HomeController::class,'sendGet'])->name('send-email-get');
+
+
 
 foreach (config('languages.active') as $key => $lang) {
     if ($lang != config('languages.default')) {

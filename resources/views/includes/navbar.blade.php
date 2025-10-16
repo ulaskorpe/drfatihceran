@@ -66,23 +66,19 @@
                 </button>
             </div>
 
-    {{-- Google Translate dropdown menüsü --}}
-
-    </div>
         </div>
-
 
     </header>
 
 @else
 
     <header @class([$navbarClasses]) id="main-navbar">
-
+        
         <div class="container large-container d-flex">
 
             <nav class="d-none d-xl-flex align-items-center menu-area" aria-label="Main navigation">
                 @if (session()->has('core_menus') && isset(session()->get('core_menus')['data'][app()->getLocale()]['main']))
-
+    
                     <ul class="navbar-nav d-none d-xl-flex flex-row flex-nowrap align-items-center">
                         @foreach (session()->get('core_menus')['data'][app()->getLocale()]['main']['items'] as $item)
                         @if (count($item['child_nodes']) > 0)
@@ -136,11 +132,11 @@
                             <a href="{{$item['item_link']}}" @class([$linkClasses])>{!! $item['menu_title'] !!}</a>
                         </li>
                         @endif
-
+        
                         @endforeach
-
+        
                     </ul>
-
+    
                 @endif
             </nav>
 
@@ -161,33 +157,73 @@
                     <span>MENÜ</span>
                 </button>
 
-                <nav class="d-none d-xl-flex align-items-center justify-content-between w-100" aria-label="Main navigation">
-    @if (session()->has('core_menus') && isset(session()->get('core_menus')['data'][app()->getLocale()]['main-wholesale']))
-        <ul class="navbar-nav d-flex flex-row flex-nowrap align-items-center gap-1">
-            @foreach (session()->get('core_menus')['data'][app()->getLocale()]['main-wholesale']['items'] as $item)
-                @if (count($item['child_nodes']) > 0)
-                    <li @class(['nav-item dropdown','ktm-mega-menu'=> $item['megamenu']])>
-                        <a href="#" @class([$linkClasses,'dropdown-toggle']) data-bs-toggle="dropdown" aria-expanded="false">{!! $item['menu_title'] !!}</a>
-                        {{-- dropdown içeriği burada --}}
-                    </li>
-                @else
-                    <li class="nav-item">
-                        <a href="{{$item['item_link']}}" @class([$linkClasses])>{!! $item['menu_title'] !!}</a>
-                    </li>
+                <nav class="d-none d-xl-flex align-items-center" aria-label="Main navigation">
+                    @if (session()->has('core_menus') && isset(session()->get('core_menus')['data'][app()->getLocale()]['main-wholesale']))
+        
+                        <ul class="navbar-nav d-none d-xl-flex flex-row flex-nowrap align-items-center">
+                            @foreach (session()->get('core_menus')['data'][app()->getLocale()]['main-wholesale']['items'] as $item)
+                            @if (count($item['child_nodes']) > 0)
+                            <li @class(['nav-item dropdown','ktm-mega-menu'=> $item['megamenu']])>
+                                <a href="#" @class([$linkClasses,'dropdown-toggle']) data-bs-toggle="dropdown" aria-expanded="false">{!! $item['menu_title'] !!}</a>
+                                @if ($item['megamenu'])
+                                <div class="dropdown-menu>
+                                    <div class="bg-white pt-3 pb-5 min-h-500px border-bottom">
+                                        <nav class="container large-container">
+                                            <ul class="row row-cols-2 row-cols-lg-4 row-cols-xl-5 g-4 list-unstyled ps-0">
+                                                @foreach ($item['child_nodes'] as $sub)
+                                                <li class="col pt-3">
+                                                    <a class="vstack gap-2 text-decoration-none text-uppercase" href="{{$sub['item_link']}}">
+                                                        @if ($sub['image'])
+                                                        <div class="overflow-hidden h-150px hover-image-scale">
+                                                            <img loading="lazy" src="{{ $sub['image'] }}" alt="{{ $sub['menu_title'] }}" class="w-100 h-100 object-fit-cover">
+                                                        </div>
+                                                        @endif
+                                                        <span class="title-style-five fw-bold text-uppercase">{!! $sub['menu_title'] !!}</span>
+                                                        @if (isset($sub['item_desc']) && !empty($sub['item_desc']))
+                                                        <small class="text-primary">{{$sub['item_desc']}}</small>
+                                                        @endif
+                                                    </a>
+                                                    @if ($sub['child_nodes'])
+                                                    <ul class="list-unstyled mt-2 mb-0 vstack gap-2">
+                                                        @foreach ($sub['child_nodes'] as $third)
+                                                        <li>
+                                                            <a href="{{ $third['item_link'] }}" class="link-dark link-offset-2 link-offset-3-hover link-underline link-underline-opacity-0 link-underline-opacity-75-hover">{!! $third['menu_title'] !!}</a>
+                                                        </li>
+                                                        @endforeach
+                                                    </ul>
+                                                    @endif
+                                                </li>
+                                                @endforeach
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>
+                                @else
+                                <ul class="dropdown-menu">
+                                    @foreach ($item['child_nodes'] as $sub)
+                                    <li>
+                                        <a href="{{$sub['item_link']}}" class="dropdown-item text-uppercase">{!! $sub['menu_title'] !!}</a>
+                                    </li>
+                                    @endforeach
+                                </ul>
+                                @endif
+                            </li>
+                            @else
+                            <li class="nav-item">
+                                <a href="{{$item['item_link']}}" @class([$linkClasses])>{!! $item['menu_title'] !!}</a>
+                            </li>
+                            @endif
+            
+                            @endforeach
+            
+                        </ul>
+        
+                    @endif
+                </nav>
+
+               @if (config('languages.language_bar'))
+                    <x-switch-language />
                 @endif
-            @endforeach
-        </ul>
-    @endif
-
-    {{-- Google Translate dropdown menüsü --}}
-   <div class="language-selector">
-    <div id="google_translate_element"></div>
-</div>
-
-</nav>
-
-
-
             </div>
 
         </div>
@@ -209,39 +245,27 @@
             <ul class="list-unstyled d-flex flex-column gap-3">
                 @foreach (session()->get('core_menus')['data'][app()->getLocale()]['mobile-main']['items'] as $item)
                 <li>
-                    <a href="{{$item['item_link']}}" @class(['main-level link-light text-decoration-none'])>  {!! $item['menu_title'] !!}</a>
+                    <a href="{{$item['item_link']}}" @class(['main-level link-light text-decoration-none'])>{!! $item['menu_title'] !!}</a>
                     @if (count($item['child_nodes']) > 0)
                     <ul class="list-unstyled d-flex flex-column gap-1 mb-2 mt-1">
                         @foreach ($item['child_nodes'] as $sub)
                         <li>
-                            <a href="{{$sub['item_link']}}" class="text-light text-decoration-none fw-semibold">
-
-
-                                {!! $sub['menu_title'] !!}</a>
+                            <a href="{{$sub['item_link']}}" class="text-light text-decoration-none fw-semibold">{!! $sub['menu_title'] !!}</a>
                         </li>
                         @endforeach
                     </ul>
                     @endif
                 </li>
                 @endforeach
-
-@if ($isMobile)
-<li>
-  {{-- Google Translate dropdown menüsü --}}
-  <div class="language-selector">
-    <div id="google_translate_element"></div>
-</li>
-@endif
             </ul>
         </nav>
         @endif
 
-
-
-        <div class="language-selector">
-    <div id="google_translate_element"></div>
-</div>
-
+        @if (config('languages.language_bar'))
+        <div class="mt-5">
+            <x-switch-language />
+        </div>
+        @endif
 
         <div>
         @if (isset($settings->header_buttons[app()->getLocale()]))

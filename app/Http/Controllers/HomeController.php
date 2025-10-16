@@ -18,6 +18,8 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Cache;
 use Spatie\ResponseCache\Facades\ResponseCache;
+use App\Mail\ContactMail;
+
 
 class HomeController extends Controller
 {
@@ -29,6 +31,44 @@ class HomeController extends Controller
         //$this->middleware('cache.headers:public;max_age=31536000;etag');
         $this->settings = $settings;
     }
+
+
+
+    public function sendGet(){
+
+
+// $mail = new PHPMailer\PHPMailer\PHPMailer();
+
+// $mail->isSMTP();
+// $mail->Host = 'smtpout.secureserver.net';  // cPanel'in verdiği SMTP host
+// $mail->SMTPAuth = true;
+// $mail->Username = 'info@drfatihceran.com';
+// $mail->Password = 'Fc.2103.Mc.PREC!';
+// $mail->SMTPSecure = 'ssl'; // ssl veya tls
+// $mail->Port = 465; // ssl için 465, tls için 587
+
+// $mail->setFrom('info@drfatihceran.com', 'Test');
+// $mail->addAddress('ulaskorpe@gmail.com', 'Sen');
+// $mail->Subject = 'SMTP Test';
+// $mail->Body    = 'Bu bir SMTP test mailidir.';
+
+// if(!$mail->send()) {
+//     echo "Mailer Error: " . $mail->ErrorInfo;
+// } else {
+//     echo "Mesaj gönderildi!";
+// }
+
+
+        //Log::channel('data_check')->info("Received Request: " . json_encode($request->all()));
+
+        ///  Mail::to($request['email'])->send(new LeadAssigned($request['text'], $request['subject']));
+      if(   Mail::to('ulaskorpe@gmail.com')->send(new ContactMail("thats a messaage", "ffsafssfsdfsdfsdf"))){
+          return "ok";
+      }
+
+    }
+
+
 
     public function index()
     {
@@ -329,7 +369,7 @@ class HomeController extends Controller
 
         try {
 
-            $mail = Mail::to($form->to_email)->cc($form->cc_email)->bcc($form->bcc_email)->send(new GeneralFormMail($form, $entry));
+//            $mail = Mail::to($form->to_email)->cc($form->cc_email)->bcc($form->bcc_email)->send(new GeneralFormMail($form, $entry));
         } catch (\Throwable $th) {
             Log::error($th->getMessage());
         }
@@ -340,8 +380,8 @@ class HomeController extends Controller
         }
 
         ResponseCache::forget(url()->previous());
-        
-        return back()->with('success',$form->success_message);
+         return redirect('https://drfatihceran.com/tesekkurler')->with('success',$form->success_message);
+        //return back()->with('success',$form->success_message);
     }
 
     public function fetchOffcanvasContent(Request $request, $uuid, $language){

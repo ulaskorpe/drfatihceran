@@ -73,12 +73,12 @@
 @else
 
     <header @class([$navbarClasses]) id="main-navbar">
-
+        
         <div class="container large-container d-flex">
 
             <nav class="d-none d-xl-flex align-items-center menu-area" aria-label="Main navigation">
                 @if (session()->has('core_menus') && isset(session()->get('core_menus')['data'][app()->getLocale()]['main']))
-
+    
                     <ul class="navbar-nav d-none d-xl-flex flex-row flex-nowrap align-items-center">
                         @foreach (session()->get('core_menus')['data'][app()->getLocale()]['main']['items'] as $item)
                         @if (count($item['child_nodes']) > 0)
@@ -132,11 +132,11 @@
                             <a href="{{$item['item_link']}}" @class([$linkClasses])>{!! $item['menu_title'] !!}</a>
                         </li>
                         @endif
-
+        
                         @endforeach
-
+        
                     </ul>
-
+    
                 @endif
             </nav>
 
@@ -187,7 +187,7 @@
     function googleTranslateElementInit() {
         new google.translate.TranslateElement({
             pageLanguage: 'tr',
-            includedLanguages: 'tr,en,fr',
+            includedLanguages: 'tr,en,fr,de',
             layout: google.translate.TranslateElement.InlineLayout.SIMPLE
         }, 'google_translate_element');
     }
@@ -208,8 +208,8 @@
 }
 </style>
 
-
-
+                
+                
             </div>
 
         </div>

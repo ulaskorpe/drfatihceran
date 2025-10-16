@@ -64,56 +64,13 @@
             const formSubmitFields = @json($message);
         </script>
 		@endif
-
+        
         @if ($message = Session::get('formAfterSubmit'))
         {!! $message !!}
         @endif
 
         @stack('head')
-        <style>
-
-
-#customLangSelect {
-    background-color: black;
-    color: white;
-    padding: 6px 10px;
-    border: none;
-    border-radius: 5px;
-    font-family: sans-serif;
-  }
-
-.goog-te-gadget-simple {
-  background-color: black !important;
-  color: white !important;
-  border: none !important;
-  padding: 6px 10px;
-  border-radius: 4px;
-  font-family: sans-serif;
-  font-size: 14px;
-}
-
-/* Seçili dil metni */
-.goog-te-gadget-simple span {
-  color: white !important;
-}
-
-/* Ok simgesi */
-.goog-te-gadget-simple span[aria-hidden="true"] {
-  color: white !important;
-}
-
-            .language-selector {
-                margin-left: auto;
-                padding-left: 10px;
-            }
-
-            #google_translate_element select {
-                padding: 4px 6px;
-                border-radius: 4px;
-                border: 1px solid #ccc;
-                font-size: 14px;
-            }
-            </style>
+        
     </head>
     <body @class(['d-flex flex-column overflow-x-hidden'])>
 
@@ -169,25 +126,6 @@
         {{ $footerScripts ?? '' }}
 
         @stack('footer')
-        <script type="text/javascript">
-
-  window.addEventListener('load', function() {
-    const icon = document.querySelector('.goog-te-gadget-icon');
-    if (icon) {
-      icon.style.display = 'none';
-    }
-  });
-
-            function googleTranslateElementInit() {
-                new google.translate.TranslateElement({
-                    pageLanguage: 'tr',
-                    includedLanguages: 'tr,en,fr,ar',
-                    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-                }, 'google_translate_element');
-            }
-        </script>
-        <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
 
     </body>
 </html>

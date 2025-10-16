@@ -18,6 +18,15 @@
             <div class="col">
                 <x-social-media-accounts :classes="'justify-content-lg-end'"/>
             </div>
+            
+            
+            <div class="col text-center text-lg-start text-white fs-sm">
+            </div>
+            <div class="col text-center">
+                <a href="https://drfatihceran.com/kvkk" class="text-center text-lg-start text-white fs-sm" target="_blank">Kişisel Verilerin Korunması Kanunu</a>
+            </div>
+            <div class="col">
+            </div>
         </div>
     </div>
 
